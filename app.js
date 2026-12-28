@@ -2,6 +2,44 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js");
 }
 
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("dork_theme", theme);
+  const dark = theme === "dark";
+  themeToggle.setAttribute("aria-checked", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute("content", dark ? "#0d1323" : "#3157d5");
+}
+
+applyTheme(document.documentElement.dataset.theme || "light");
+themeToggle.addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+let installPrompt = null;
+const installButton = document.getElementById("install-app");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installButton.hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  installButton.hidden = true;
+});
+
 const LOG_KEY = "dork_workbench_log_v1";
 let presets = [];
 
@@ -24,7 +62,13 @@ function getSpec() {
     site: val("target"),
     intitle: val("intitle"),
     inurl: val("inurl"),
+    intext: val("intext"),
+    inanchor: val("inanchor"),
     filetype: val("filetype"),
+    ext: val("ext"),
+    before_date: val("before_date"),
+    numrange: val("numrange"),
+    related: val("related"),
     after_date: val("after_date"),
     exclude: val("exclude"),
     raw_extra: val("raw_extra"),
@@ -33,11 +77,24 @@ function getSpec() {
 
 function compileQueryFallback(spec) {
   const parts = [];
+  const formatOperatorValue = (value) => {
+    const trimmed = value.trim();
+    if (trimmed.includes("|") && !trimmed.includes(" ")) {
+      return `(${trimmed.split("|").map((part) => part.trim()).filter(Boolean).join(" OR ")})`;
+    }
+    return trimmed;
+  };
   if (spec.target.trim()) parts.push(`site:${spec.target.trim()}`);
-  if (spec.intitle.trim()) parts.push(`intitle:${spec.intitle.trim()}`);
-  if (spec.inurl.trim()) parts.push(`inurl:${spec.inurl.trim()}`);
-  if (spec.filetype.trim()) parts.push(`filetype:${spec.filetype.trim()}`);
+  if (spec.intitle.trim()) parts.push(`intitle:${formatOperatorValue(spec.intitle)}`);
+  if (spec.inurl.trim()) parts.push(`inurl:${formatOperatorValue(spec.inurl)}`);
+  if (spec.intext.trim()) parts.push(`intext:${formatOperatorValue(spec.intext)}`);
+  if (spec.inanchor.trim()) parts.push(`inanchor:${formatOperatorValue(spec.inanchor)}`);
+  if (spec.filetype.trim()) parts.push(`filetype:${formatOperatorValue(spec.filetype)}`);
+  if (spec.ext.trim()) parts.push(`ext:${formatOperatorValue(spec.ext)}`);
+  if (spec.numrange.trim()) parts.push(`numrange:${formatOperatorValue(spec.numrange)}`);
+  if (spec.related.trim()) parts.push(`related:${spec.related.trim()}`);
   if (spec.after_date.trim()) parts.push(`after:${spec.after_date.trim()}`);
+  if (spec.before_date.trim()) parts.push(`before:${spec.before_date.trim()}`);
   if (spec.raw_extra.trim()) parts.push(spec.raw_extra.trim());
   for (const t of spec.exclude.replaceAll(",", " ").split(/\s+/).filter(Boolean)) {
     parts.push(`-${t}`);
@@ -69,14 +126,19 @@ function renderLog() {
 
 document.getElementById("preset").addEventListener("change", (e) => {
   const p = presets.find((x) => x.id === e.target.value);
-  if (!p) return;
-  document.getElementById("intitle").value = p.operators.intitle || "";
-  document.getElementById("inurl").value = p.operators.inurl || "";
-  document.getElementById("filetype").value = p.operators.filetype || "";
+  const fields = ["intitle", "inurl", "intext", "inanchor", "filetype", "ext", "numrange", "related"];
+  for (const id of fields) document.getElementById(id).value = "";
+  if (!p) {
+    renderQuery();
+    return;
+  }
+  for (const id of fields) {
+    document.getElementById(id).value = p.operators[id] || "";
+  }
   renderQuery();
 });
 
-for (const id of ["target", "intitle", "inurl", "filetype", "after_date", "exclude", "raw_extra"]) {
+for (const id of ["target", "intitle", "inurl", "intext", "inanchor", "filetype", "ext", "after_date", "before_date", "numrange", "related", "exclude", "raw_extra"]) {
   document.getElementById(id).addEventListener("input", renderQuery);
 }
 

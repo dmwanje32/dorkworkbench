@@ -11,8 +11,12 @@ class DorkSpec:
     intitle: str = ""
     inurl: str = ""
     intext: str = ""
+    inanchor: str = ""
     filetype: str = ""
     ext: str = ""
+    before_date: str = ""
+    numrange: str = ""
+    related: str = ""
     exclude: str = ""
     after_date: str = ""
     raw_extra: str = ""
@@ -40,8 +44,11 @@ def compile_dork(spec: DorkSpec) -> str:
         ("intitle", spec.intitle),
         ("inurl", spec.inurl),
         ("intext", spec.intext),
+        ("inanchor", spec.inanchor),
         ("filetype", spec.filetype),
         ("ext", spec.ext),
+        ("numrange", spec.numrange),
+        ("related", spec.related),
     ]
     for op, raw_val in mapping:
         formatted = _fmt_value(raw_val)
@@ -50,6 +57,8 @@ def compile_dork(spec: DorkSpec) -> str:
 
     if spec.after_date.strip():
         parts.append(f"after:{spec.after_date.strip()}")
+    if spec.before_date.strip():
+        parts.append(f"before:{spec.before_date.strip()}")
 
     if spec.raw_extra.strip():
         parts.append(spec.raw_extra.strip())
@@ -84,8 +93,12 @@ def apply_preset(spec: DorkSpec, preset_json_str: str, preset_id: str) -> DorkSp
         intitle=ops.get("intitle", spec.intitle),
         inurl=ops.get("inurl", spec.inurl),
         intext=ops.get("intext", spec.intext),
+        inanchor=ops.get("inanchor", spec.inanchor),
         filetype=ops.get("filetype", spec.filetype),
         ext=ops.get("ext", spec.ext),
+        before_date=ops.get("before", spec.before_date),
+        numrange=ops.get("numrange", spec.numrange),
+        related=ops.get("related", spec.related),
         exclude=spec.exclude,
         after_date=spec.after_date,
         raw_extra=spec.raw_extra,

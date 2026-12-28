@@ -3,45 +3,151 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3157d5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DorkWorkbench" />
   <title>DorkWorkbench</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css" />
   <script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
+  <script>
+    (() => {
+      const saved = localStorage.getItem("dork_theme");
+      const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 </head>
 <body>
   <main class="container">
-    <h1>DorkWorkbench</h1>
-
-    <div class="grid">
-      <label>Target Domain <input id="target" placeholder="example.com" /></label>
-      <label>Preset
-        <select id="preset">
-          <option value="">-- None --</option>
-        </select>
-      </label>
-      <label>intitle <input id="intitle" placeholder='"index of /"' /></label>
-      <label>inurl <input id="inurl" placeholder="admin|login" /></label>
-      <label>filetype <input id="filetype" placeholder="pdf|xlsx|csv" /></label>
-      <label>after (YYYY-MM-DD) <input id="after_date" placeholder="2024-01-01" /></label>
-      <label>Exclude terms <input id="exclude" placeholder="www, help" /></label>
-      <label>Extra raw <input id="raw_extra" placeholder='"api_key"' /></label>
-    </div>
-
-    <div class="output-box">
-      <code id="query-output"></code>
-      <div class="actions">
-        <button id="open-google" type="button">Open Google</button>
-        <button id="open-ddg" type="button">Open DuckDuckGo</button>
-        <button id="copy-query" type="button">Copy</button>
-        <button id="save-log" type="button">Save to Log</button>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <div>
+          <h1>DorkWorkbench</h1>
+          <p>Search operator builder</p>
+        </div>
       </div>
+      <div class="header-actions">
+        <button id="install-app" class="install-button" type="button" hidden>Install app</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="builder-card" aria-labelledby="builder-heading">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Query builder</span>
+            <h2 id="builder-heading">Search parameters</h2>
+          </div>
+          <label class="preset-field" for="preset">
+            <span>Preset</span>
+            <select id="preset">
+              <option value="">None</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label for="target">
+            <span>Target domain</span>
+            <input id="target" placeholder="example.com" autocomplete="off" />
+          </label>
+          <label for="intitle">
+            <span>Title contains</span>
+            <input id="intitle" placeholder='"index of /"' autocomplete="off" />
+          </label>
+          <label for="inurl">
+            <span>URL contains</span>
+            <input id="inurl" placeholder="admin|login" autocomplete="off" />
+          </label>
+          <label for="intext">
+            <span>Text contains</span>
+            <input id="intext" placeholder="confidential|internal" autocomplete="off" />
+          </label>
+          <label for="inanchor">
+            <span>Link anchor contains</span>
+            <input id="inanchor" placeholder="download|documentation" autocomplete="off" />
+          </label>
+          <label for="filetype">
+            <span>File type</span>
+            <input id="filetype" placeholder="pdf|xlsx|csv" autocomplete="off" />
+          </label>
+          <label for="ext">
+            <span>File extension</span>
+            <input id="ext" placeholder="env|bak|sql" autocomplete="off" />
+          </label>
+          <label for="after_date">
+            <span>Modified after</span>
+            <input id="after_date" placeholder="2024-01-01" autocomplete="off" />
+          </label>
+          <label for="before_date">
+            <span>Modified before</span>
+            <input id="before_date" placeholder="2025-01-01" autocomplete="off" />
+          </label>
+          <label for="numrange">
+            <span>Number range</span>
+            <input id="numrange" placeholder="1000..2000" autocomplete="off" />
+          </label>
+          <label for="related">
+            <span>Related domain</span>
+            <input id="related" placeholder="example.com" autocomplete="off" />
+          </label>
+          <label for="exclude">
+            <span>Exclude terms</span>
+            <input id="exclude" placeholder="www, help" autocomplete="off" />
+          </label>
+          <label class="wide-field" for="raw_extra">
+            <span>Extra raw operators</span>
+            <input id="raw_extra" placeholder='"api_key"' autocomplete="off" />
+          </label>
+        </div>
+      </section>
+
+      <aside class="query-card" aria-labelledby="query-heading">
+        <div class="section-heading compact">
+          <div>
+            <span class="eyebrow">Live output</span>
+            <h2 id="query-heading">Generated query</h2>
+          </div>
+          <button id="copy-query" class="icon-button" type="button" title="Copy query">Copy</button>
+        </div>
+
+        <code id="query-output" aria-live="polite"></code>
+
+        <div class="actions">
+          <button id="open-google" type="button">Open Google</button>
+          <button id="open-ddg" class="secondary-button" type="button">Open DuckDuckGo</button>
+          <button id="save-log" class="secondary-button" type="button">Save to Log</button>
+        </div>
+      </aside>
     </div>
 
-    <section>
-      <h2>Research Log</h2>
-      <textarea id="note" placeholder="Optional finding note or URL..."></textarea>
-      <button id="export-md" type="button">Download Markdown</button>
+    <section class="log-card" aria-labelledby="log-heading">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Archive</span>
+          <h2 id="log-heading">Research log</h2>
+        </div>
+        <button id="export-md" class="export-button" type="button">Download Markdown</button>
+      </div>
+
+      <label class="note-field" for="note">
+        <span>Finding note or URL <em>Optional</em></span>
+        <textarea id="note" placeholder="Add context for the next entry..."></textarea>
+      </label>
       <ul id="log-list"></ul>
     </section>
   </main>

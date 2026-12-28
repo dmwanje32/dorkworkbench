@@ -9,11 +9,15 @@ from python.dork_engine import (
 spec = DorkSpec(
     target="example.com",
     intitle='"index of /"',
+    intext="confidential",
+    before_date="2025-01-01",
     filetype="pdf|csv",
     exclude="www,help",
 )
 q = compile_dork(spec)
 assert "site:example.com" in q
+assert "intext:confidential" in q
+assert "before:2025-01-01" in q
 assert "filetype:(pdf OR csv)" in q
 assert "-www" in q and "-help" in q
 
