@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DorkWorkbench</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css" />
+  <script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>DorkWorkbench</h1>
+
+    <div class="grid">
+      <label>Target Domain <input id="target" placeholder="example.com" /></label>
+      <label>Preset
+        <select id="preset">
+          <option value="">-- None --</option>
+        </select>
+      </label>
+      <label>intitle <input id="intitle" placeholder='"index of /"' /></label>
+      <label>inurl <input id="inurl" placeholder="admin|login" /></label>
+      <label>filetype <input id="filetype" placeholder="pdf|xlsx|csv" /></label>
+      <label>after (YYYY-MM-DD) <input id="after_date" placeholder="2024-01-01" /></label>
+      <label>Exclude terms <input id="exclude" placeholder="www, help" /></label>
+      <label>Extra raw <input id="raw_extra" placeholder='"api_key"' /></label>
+    </div>
+
+    <div class="output-box">
+      <code id="query-output"></code>
+      <div class="actions">
+        <button id="open-google" type="button">Open Google</button>
+        <button id="open-ddg" type="button">Open DuckDuckGo</button>
+        <button id="copy-query" type="button">Copy</button>
+        <button id="save-log" type="button">Save to Log</button>
+      </div>
+    </div>
+
+    <section>
+      <h2>Research Log</h2>
+      <textarea id="note" placeholder="Optional finding note or URL..."></textarea>
+      <button id="export-md" type="button">Download Markdown</button>
+      <ul id="log-list"></ul>
+    </section>
+  </main>
+
+  <script type="py" src="./python/dork_engine.py" config='{"packages":[]}'></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

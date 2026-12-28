@@ -1,0 +1,32 @@
+from python.dork_engine import (
+    DorkSpec,
+    apply_preset,
+    build_search_urls,
+    compile_dork,
+    export_findings_markdown,
+)
+
+spec = DorkSpec(
+    target="example.com",
+    intitle='"index of /"',
+    filetype="pdf|csv",
+    exclude="www,help",
+)
+q = compile_dork(spec)
+assert "site:example.com" in q
+assert "filetype:(pdf OR csv)" in q
+assert "-www" in q and "-help" in q
+
+urls = build_search_urls(q)
+assert urls["google"].startswith("https://www.google.com/search?q=")
+
+with open("python/presets.json", encoding="utf-8") as f:
+    presets_raw = f.read()
+preset_spec = apply_preset(DorkSpec(target="example.com"), presets_raw, "exposed-docs")
+assert "pdf" in preset_spec.filetype
+
+md = export_findings_markdown(
+    "example.com", [{"query": q, "note": "test", "url": "https://example.com"}]
+)
+assert "# Dork Research Log" in md
+print("OK:", q)

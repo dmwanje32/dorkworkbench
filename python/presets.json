@@ -1,0 +1,33 @@
+[
+  {
+    "id": "exposed-docs",
+    "label": "Exposed Documents",
+    "operators": {
+      "filetype": "pdf|xls|xlsx|csv",
+      "intext": "\"confidential\" OR \"internal use only\""
+    }
+  },
+  {
+    "id": "env-configs",
+    "label": "Config / Env Clues",
+    "operators": {
+      "inurl": "config OR .env OR backup",
+      "ext": "env|yml|yaml|bak|sql"
+    }
+  },
+  {
+    "id": "dir-listings",
+    "label": "Index Directories",
+    "operators": {
+      "intitle": "\"index of /\""
+    }
+  },
+  {
+    "id": "login-portals",
+    "label": "Admin / Auth Portals",
+    "operators": {
+      "intitle": "admin OR login OR dashboard",
+      "inurl": "admin|login|signin"
+    }
+  }
+]
