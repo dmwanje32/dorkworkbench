@@ -20,6 +20,14 @@ class DorkSpec:
     exclude: str = ""
     after_date: str = ""
     raw_extra: str = ""
+    person_name: str = ""
+    username: str = ""
+    email: str = ""
+    phone: str = ""
+    organization: str = ""
+    people_location: str = ""
+    people_platform: str = ""
+    people_mode: str = ""
 
 
 def _fmt_value(val: str) -> str:
@@ -31,6 +39,11 @@ def _fmt_value(val: str) -> str:
         parts = [p.strip() for p in val.split("|") if p.strip()]
         return "(" + " OR ".join(parts) + ")"
     return val
+
+
+def _quote_identity(val: str) -> str:
+    val = val.strip().replace('"', "")
+    return f'"{val}"' if val else ""
 
 
 def compile_dork(spec: DorkSpec) -> str:
@@ -60,6 +73,27 @@ def compile_dork(spec: DorkSpec) -> str:
     if spec.before_date.strip():
         parts.append(f"before:{spec.before_date.strip()}")
 
+    person_fields = [
+        spec.person_name,
+        spec.username,
+        spec.email,
+        spec.phone,
+        spec.organization,
+        spec.people_location,
+    ]
+    for value in person_fields:
+        quoted = _quote_identity(value)
+        if quoted:
+            parts.append(quoted)
+
+    if spec.people_platform.strip():
+        platforms = [
+            f"inurl:{platform.strip().replace('https://', '').replace('http://', '').replace('www.', '')}"
+            for platform in spec.people_platform.split("|")
+            if platform.strip()
+        ]
+        if platforms:
+            parts.append("(" + " OR ".join(platforms) + ")")
     if spec.raw_extra.strip():
         parts.append(spec.raw_extra.strip())
 
@@ -77,6 +111,11 @@ def build_search_urls(query: str) -> Dict[str, str]:
         "google": f"https://www.google.com/search?q={q}",
         "duckduckgo": f"https://duckduckgo.com/?q={q}",
         "bing": f"https://www.bing.com/search?q={q}",
+        "brave": f"https://search.brave.com/search?q={q}",
+        "startpage": f"https://www.startpage.com/sp/search?query={q}",
+        "yahoo": f"https://search.yahoo.com/search?p={q}",
+        "yandex": f"https://yandex.com/search/?text={q}",
+        "baidu": f"https://www.baidu.com/s?wd={q}",
     }
 
 
@@ -100,8 +139,16 @@ def apply_preset(spec: DorkSpec, preset_json_str: str, preset_id: str) -> DorkSp
         numrange=ops.get("numrange", spec.numrange),
         related=ops.get("related", spec.related),
         exclude=spec.exclude,
-        after_date=spec.after_date,
-        raw_extra=spec.raw_extra,
+        after_date=ops.get("after", spec.after_date),
+        raw_extra=ops.get("raw_extra", spec.raw_extra),
+        person_name=ops.get("person_name", spec.person_name),
+        username=ops.get("username", spec.username),
+        email=ops.get("email", spec.email),
+        phone=ops.get("phone", spec.phone),
+        organization=ops.get("organization", spec.organization),
+        people_location=ops.get("location", spec.people_location),
+        people_platform=ops.get("platform", spec.people_platform),
+        people_mode=ops.get("mode", spec.people_mode),
     )
 
 

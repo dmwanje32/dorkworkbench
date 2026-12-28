@@ -2,6 +2,7 @@
   {
     "id": "exposed-docs",
     "label": "Exposed Documents",
+    "category": "Common",
     "operators": {
       "filetype": "pdf|xls|xlsx|csv",
       "intext": "\"confidential\" OR \"internal use only\""
@@ -10,6 +11,7 @@
   {
     "id": "env-configs",
     "label": "Config / Env Clues",
+    "category": "Common",
     "operators": {
       "inurl": "config OR .env OR backup",
       "ext": "env|yml|yaml|bak|sql"
@@ -18,6 +20,7 @@
   {
     "id": "dir-listings",
     "label": "Index Directories",
+    "category": "Common",
     "operators": {
       "intitle": "\"index of /\""
     }
@@ -25,9 +28,193 @@
   {
     "id": "login-portals",
     "label": "Admin / Auth Portals",
+    "category": "Common",
     "operators": {
       "intitle": "admin OR login OR dashboard",
       "inurl": "admin|login|signin"
     }
+  },
+  {
+    "id": "login-pages",
+    "label": "Login pages on site",
+    "category": "Common",
+    "operators": {
+      "inurl": "login",
+      "intitle": "\"login\""
+    }
+  },
+  {
+    "id": "pdf-documents",
+    "label": "PDF Documents",
+    "category": "Files",
+    "operators": { "filetype": "pdf" }
+  },
+  {
+    "id": "excel-spreadsheets",
+    "label": "Excel Spreadsheets",
+    "category": "Files",
+    "operators": { "filetype": "xls|xlsx" }
+  },
+  {
+    "id": "word-documents",
+    "label": "Word Documents",
+    "category": "Files",
+    "operators": { "filetype": "doc|docx" }
+  },
+  {
+    "id": "config-files",
+    "label": "Config files",
+    "category": "Files",
+    "operators": { "filetype": "conf|config" }
+  },
+  {
+    "id": "text-files",
+    "label": "Text Files",
+    "category": "Files",
+    "operators": { "filetype": "txt|log" }
+  },
+  {
+    "id": "sql-dumps",
+    "label": "SQL Dumps",
+    "category": "Files",
+    "operators": { "filetype": "sql|dump" }
+  },
+  {
+    "id": "backup-files",
+    "label": "Backup Files",
+    "category": "Files",
+    "operators": { "ext": "bak|old|backup|zip|tar|gz" }
+  },
+  {
+    "id": "environment-files",
+    "label": "Environment Files",
+    "category": "Files",
+    "operators": { "ext": "env|ini|properties" }
+  },
+  {
+    "id": "admin-login",
+    "label": "Admin Login",
+    "category": "Logins",
+    "operators": {
+      "inurl": "admin",
+      "intitle": "\"admin login\""
+    }
+  },
+  {
+    "id": "vpn-portals",
+    "label": "VPN Portals",
+    "category": "Logins",
+    "operators": {
+      "inurl": "vpn",
+      "intitle": "\"VPN\""
+    }
+  },
+  {
+    "id": "webmail",
+    "label": "Webmail",
+    "category": "Logins",
+    "operators": {
+      "inurl": "webmail",
+      "intitle": "\"webmail\""
+    }
+  },
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "category": "Admin",
+    "operators": {
+      "intitle": "\"dashboard\"",
+      "inurl": "dashboard"
+    }
+  },
+  {
+    "id": "control-panel",
+    "label": "Control Panel",
+    "category": "Admin",
+    "operators": {
+      "intitle": "\"control panel\"",
+      "inurl": "cpanel"
+    }
+  },
+  {
+    "id": "webcams",
+    "label": "Webcams",
+    "category": "Cameras",
+    "operators": { "intitle": "\"webcamXP 5\"" }
+  },
+  {
+    "id": "ip-cameras",
+    "label": "IP Cameras",
+    "category": "Cameras",
+    "operators": { "inurl": "\"/view/index.shtml\"" }
+  },
+  {
+    "id": "exposed-git",
+    "label": "Exposed Git Repositories",
+    "category": "Common",
+    "operators": {
+      "inurl": ".git",
+      "raw_extra": "\".git/config\""
+    }
+  },
+  {
+    "id": "phpinfo",
+    "label": "PHP Information Pages",
+    "category": "Common",
+    "operators": {
+      "intitle": "\"phpinfo()\"",
+      "raw_extra": "\"PHP Version\""
+    }
+  },
+  {
+    "id": "open-ftp",
+    "label": "Open FTP Directories",
+    "category": "Common",
+    "operators": {
+      "intitle": "\"index of\"",
+      "inurl": "ftp"
+    }
+  },
+  {
+    "id": "people-profiles",
+    "label": "Public Profile Search",
+    "category": "People",
+    "operators": {
+      "mode": "profiles",
+      "platform": "linkedin.com|github.com|x.com"
+    }
+  },
+  {
+    "id": "people-name",
+    "label": "Exact Name Mentions",
+    "category": "People",
+    "operators": { "mode": "name" }
+  },
+  {
+    "id": "people-username",
+    "label": "Username Across Profiles",
+    "category": "People",
+    "operators": {
+      "mode": "username",
+      "platform": "linkedin.com|github.com|x.com"
+    }
+  },
+  {
+    "id": "people-email",
+    "label": "Email Address Mentions",
+    "category": "People",
+    "operators": { "mode": "email" }
+  },
+  {
+    "id": "people-phone",
+    "label": "Phone Number Mentions",
+    "category": "People",
+    "operators": { "mode": "phone" }
+  },
+  {
+    "id": "people-organization",
+    "label": "Organization Records",
+    "category": "People",
+    "operators": { "mode": "organization" }
   }
 ]

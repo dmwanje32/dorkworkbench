@@ -7,7 +7,7 @@ Scope Note: DorkWorkbench is a query builder and research launcher, not a replac
 Features
 
 - Python Dork Compiler (`python/dork_engine.py`): Builds queries using `site:`, `intitle:`, `inurl:`, `intext:`, `filetype:`, `ext:`, `after:`, exclusions (`-`), and raw extras, including pipe-separated `OR` groups (e.g., `pdf|xls|csv`).
-- Preset Packs (`python/presets.json`): Starter templates for common OSINT workflows:
+- Categorized preset packs (`python/presets.json`): Prebuilt dorks grouped into Common, Files, Logins, Admin, and Cameras:
   - Exposed Documents (`exposed-docs`)
   - Config / Env Clues (`env-configs`)
   - Index Directories (`dir-listings`)
